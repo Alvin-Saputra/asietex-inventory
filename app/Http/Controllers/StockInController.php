@@ -1,0 +1,86 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\StockIn;
+use App\Models\Product;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class StockInController extends Controller
+{
+   
+    public function index()
+    {
+       
+        $stockIns = StockIn::with('productRelations')
+            ->latest()
+            ->paginate(10);
+
+        return view('stock-ins.index', compact('stockIns'));
+    }
+
+  
+    public function create()
+    {
+        
+        $products = Product::all();
+        return view('stock-ins.create', compact('products'));
+    }
+
+    
+    public function store(Request $request)
+    {
+        $request->validate([
+            'product_id' => 'required|exists:products,id',
+            'quantity'   => 'required|integer|min:1',
+            'date'       => 'required|date',
+            'note'       => 'nullable|string',
+        ]);
+
+        
+        DB::transaction(function () use ($request) {
+            StockIn::create([
+                'product_id' => $request->product_id,
+                'quantity'   => $request->quantity,
+                'date'       => $request->date,
+                'note'       => $request->note,
+            ]);
+
+        
+            $product = Product::findOrFail($request->product_id);
+            $product->increment('stock', $request->quantity);
+        });
+
+        return redirect()->route('stock-ins.index')
+            ->with('success', 'Transaksi barang masuk berhasil dicatat dan stok produk telah bertambah!');
+    }
+
+ 
+    public function show(StockIn $stockIn)
+    {
+        $stockIn->load('productRelations');
+        return view('stock-ins.show', compact('stockIn'));
+    }
+
+
+    public function destroy(StockIn $stockIn)
+    {
+       
+        DB::transaction(function () use ($stockIn) {
+            $product = Product::findOrFail($stockIn->product_id);
+
+           
+            if (($product->stock - $stockIn->quantity) < 0) {
+                throw new \Exception('Transaksi tidak dapat dihapus karena akan menyebabkan stok produk menjadi minus!');
+            }
+
+            $product->decrement('stock', $stockIn->quantity);
+
+            $stockIn->delete();
+        });
+
+        return redirect()->route('stock-ins.index')
+            ->with('success', 'Transaksi barang masuk berhasil dihapus dan stok produk telah disesuaikan!');
+    }
+}
