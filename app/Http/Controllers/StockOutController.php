@@ -72,6 +72,52 @@ class StockOutController extends Controller
         return view('stock-outs.show', compact('stockOut'));
     }
 
+    public function edit(StockOut $stockOut){
+        $products = Product::all();
+        return view('stock-outs.edit', compact('stockOut', 'products'));
+    }
+
+     public function update(Request $request, StockOut $stockOut)
+    {
+        $request->validate([
+            'product_id' => 'required|exists:products,id',
+            'quantity'   => 'required|integer|min:1',
+            'date'       => 'required|date',
+            'note'       => 'nullable|string',
+        ]);
+
+        // Menggunakan DB::transaction untuk menjaga konsistensi data
+        DB::transaction(function () use ($request, $stockOut) {
+          
+            $product = Product::findOrFail($request->product_id);
+
+          
+            $quantityDifference = $request->quantity - $stockOut->quantity;
+
+          
+            if (($product->stock + $quantityDifference) < 0) {
+                throw new \Exception('Perubahan digagalkan karena akan menyebabkan stok produk menjadi minus!');
+            }
+
+        
+            if ($quantityDifference > 0) {
+                $product->decrement('stock', abs($quantityDifference));
+            } elseif ($quantityDifference < 0) {
+               
+                $product->increment('stock', abs($quantityDifference));
+            }
+
+            $stockOut->update([
+                'product_id' => $request->product_id,
+                'quantity'   => $request->quantity,
+                'date'       => $request->date,
+                'note'       => $request->note,
+            ]);
+        });
+
+        return redirect()->route('stock-outs.index')
+            ->with('success', 'Transaksi barang keluar berhasil diperbarui dan stok produk telah disesuaikan!');
+    }
    
     public function destroy(StockOut $stockOut)
     {

@@ -38,4 +38,11 @@ class Product extends Model
 public function supplierRelations() {
     return $this->belongsTo(Supplier::class, 'supplier_id', 'id');
 }
+
+public function stockInRelations(){
+  return $this->hasMany(StockIn::class, 'product_id', 'id');
+}
+public function stockOutRelations(){
+  return $this->hasMany(StockIn::class, 'product_id', 'id');
+}
 }

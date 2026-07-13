@@ -28,18 +28,18 @@ class SupplierController extends Controller
     public function store(Request $request)
     {
          $request->validate([
-            'name' => 'required|string|max:255|unique:categories,name',
+            'name' => 'required|string|max:255|unique:suppliers,name',
             'phone' => 'required|string|max:255',
-            'description' => 'nullable|string',
+            'address' => 'nullable|string',
         ]);
 
         Supplier::create([
             'name' => $request->name,
             'phone' => $request->phone,
-            'description' => $request->description,
+            'address' => $request->address,
         ]);
 
-        return redirect()->route('categories.index')
+        return redirect()->route('suppliers.index')
             ->with('success', 'Supplier berhasil ditambahkan!');
     }
 
@@ -59,18 +59,18 @@ class SupplierController extends Controller
     public function update(Request $request, Supplier $supplier)
     {
           $request->validate([
-            'name' => 'required|string|max:255|unique:categories,name,' . $supplier->id,
+            'name' => 'required|string|max:255|unique:suppliers,name,' . $supplier->id,
             'phone' => 'required|string|max:255|',
-            'description' => 'nullable|string',
+            'address' => 'nullable|string',
         ]);
 
         $supplier->update([
             'name' => $request->name,
             'phone' => $request->phone,
-            'description' => $request->description,
+            'address' => $request->address,
         ]);
 
-        return redirect()->route('categories.index')
+        return redirect()->route('suppliers.index')
             ->with('success', 'Supplier berhasil diperbarui!');
     
     }
@@ -85,7 +85,7 @@ class SupplierController extends Controller
 
         $supplier->delete();
 
-        return redirect()->route('categories.index')
+        return redirect()->route('suppliers.index')
             ->with('success', 'supplier berhasil dihapus!');
     }
 }

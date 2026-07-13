@@ -1,36 +1,73 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory System - PT Asietex</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="bg-gray-100 font-sans antialiased text-gray-800">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+    <div class="flex min-h-screen">
+        <aside class="w-64 bg-slate-900 text-white flex flex-col justify-between hidden md:flex">
+            <div>
+                <div class="p-5 text-xl font-bold tracking-wider border-b border-slate-800 text-center">
+                    ASIETEX LOGISTIC
+                </div>
+                <nav class="mt-6 px-4 space-y-2">
+                    <a href="{{ route('dashboard') }}" class="flex items-center px-4 py-2.5 rounded-lg transition {{ request()->routeIs('dashboard') ? 'bg-blue-600 text-white' : 'text-slate-400 hover:bg-slate-800 hover:text-white' }}">
+                        <span class="font-medium">Dashboard</span>
+                    </a>
+                    
+                    <div class="pt-4 pb-2 text-xs font-semibold text-slate-500 uppercase tracking-wider px-4">Master Data</div>
+                    <a href="{{ route('categories.index') }}" class="flex items-center px-4 py-2.5 rounded-lg transition {{ request()->routeIs('categories.*') ? 'bg-blue-600 text-white' : 'text-slate-400 hover:bg-slate-800 hover:text-white' }}">
+                        <span class="font-medium">Kategori Barang</span>
+                    </a>
+                    <a href="{{ route('suppliers.index') }}" class="flex items-center px-4 py-2.5 rounded-lg transition {{ request()->routeIs('suppliers.*') ? 'bg-blue-600 text-white' : 'text-slate-400 hover:bg-slate-800 hover:text-white' }}">
+                        <span class="font-medium">Supplier</span>
+                    </a>
+                    <a href="{{ route('products.index') }}" class="flex items-center px-4 py-2.5 rounded-lg transition {{ request()->routeIs('products.*') ? 'bg-blue-600 text-white' : 'text-slate-400 hover:bg-slate-800 hover:text-white' }}">
+                        <span class="font-medium">Produk / Barang</span>
+                    </a>
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+                    <div class="pt-4 pb-2 text-xs font-semibold text-slate-500 uppercase tracking-wider px-4">Transaksi</div>
+                    <a href="{{ route('stock-ins.index') }}" class="flex items-center px-4 py-2.5 rounded-lg transition {{ request()->routeIs('stock-ins.*') ? 'bg-blue-600 text-white' : 'text-slate-400 hover:bg-slate-800 hover:text-white' }}">
+                        <span class="font-medium">Barang Masuk</span>
+                    </a>
+                    <a href="{{ route('stock-outs.index') }}" class="flex items-center px-4 py-2.5 rounded-lg transition {{ request()->routeIs('stock-outs.*') ? 'bg-blue-600 text-white' : 'text-slate-400 hover:bg-slate-800 hover:text-white' }}">
+                        <span class="font-medium">Barang Keluar</span>
+                    </a>
+                </nav>
+            </div>
+            <div class="p-4 border-t border-slate-800 text-xs text-slate-500 text-center">
+                &copy; 2026 PT Asietex
+            </div>
+        </aside>
 
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100">
-            @include('layouts.navigation')
+        <div class="flex-1 flex flex-col min-w-0 overflow-x-hidden">
+            <header class="bg-white shadow-sm border-b border-gray-200 h-16 flex items-center justify-between px-6">
+                <h1 class="text-lg font-semibold text-gray-700">@yield('header_title', 'Sistem Informasi Inventory')</h1>
+                <div class="flex items-center space-x-3">
+                    <span class="text-sm font-medium text-gray-600">Administrator (Testing Mode)</span>
+                </div>
+            </header>
 
-            <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
+            <main class="p-6 flex-1">
+                @if(session('success'))
+                    <div class="mb-4 p-4 bg-emerald-50 border-l-4 border-emerald-500 text-emerald-800 rounded-r-lg shadow-sm">
+                        {{ session('success') }}
                     </div>
-                </header>
-            @endisset
+                @endif
+                @if(session('error'))
+                    <div class="mb-4 p-4 bg-rose-50 border-l-4 border-rose-500 text-rose-800 rounded-r-lg shadow-sm">
+                        {{ session('error') }}
+                    </div>
+                @endif
 
-            <!-- Page Content -->
-            <main>
-                {{ $slot }}
+                @yield('content')
             </main>
         </div>
-    </body>
+    </div>
+
+</body>
 </html>

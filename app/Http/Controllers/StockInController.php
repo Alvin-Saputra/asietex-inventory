@@ -9,10 +9,10 @@ use Illuminate\Support\Facades\DB;
 
 class StockInController extends Controller
 {
-   
+
     public function index()
     {
-       
+
         $stockIns = StockIn::with('productRelations')
             ->latest()
             ->paginate(10);
@@ -20,15 +20,15 @@ class StockInController extends Controller
         return view('stock-ins.index', compact('stockIns'));
     }
 
-  
+
     public function create()
     {
-        
+
         $products = Product::all();
         return view('stock-ins.create', compact('products'));
     }
 
-    
+
     public function store(Request $request)
     {
         $request->validate([
@@ -38,7 +38,7 @@ class StockInController extends Controller
             'note'       => 'nullable|string',
         ]);
 
-        
+
         DB::transaction(function () use ($request) {
             StockIn::create([
                 'product_id' => $request->product_id,
@@ -47,7 +47,7 @@ class StockInController extends Controller
                 'note'       => $request->note,
             ]);
 
-        
+
             $product = Product::findOrFail($request->product_id);
             $product->increment('stock', $request->quantity);
         });
@@ -56,21 +56,70 @@ class StockInController extends Controller
             ->with('success', 'Transaksi barang masuk berhasil dicatat dan stok produk telah bertambah!');
     }
 
- 
+
     public function show(StockIn $stockIn)
     {
         $stockIn->load('productRelations');
         return view('stock-ins.show', compact('stockIn'));
     }
 
+    public function edit(StockIn $stockIn)
+    {
+        $products = Product::all();
+
+        return view('stock-ins.edit', compact('stockIn', 'products'));
+    }
+
+
+    public function update(Request $request, StockIn $stockIn)
+    {
+        $request->validate([
+            'product_id' => 'required|exists:products,id',
+            'quantity'   => 'required|integer|min:1',
+            'date'       => 'required|date',
+            'note'       => 'nullable|string',
+        ]);
+
+        // Menggunakan DB::transaction untuk menjaga konsistensi data
+        DB::transaction(function () use ($request, $stockIn) {
+          
+            $product = Product::findOrFail($request->product_id);
+
+          
+            $quantityDifference = $request->quantity - $stockIn->quantity;
+
+          
+            if (($product->stock + $quantityDifference) < 0) {
+                throw new \Exception('Perubahan digagalkan karena akan menyebabkan stok produk menjadi minus!');
+            }
+
+        
+            if ($quantityDifference > 0) {
+                $product->increment('stock', $quantityDifference);
+            } elseif ($quantityDifference < 0) {
+               
+                $product->decrement('stock', abs($quantityDifference));
+            }
+
+            $stockIn->update([
+                'product_id' => $request->product_id,
+                'quantity'   => $request->quantity,
+                'date'       => $request->date,
+                'note'       => $request->note,
+            ]);
+        });
+
+        return redirect()->route('stock-ins.index')
+            ->with('success', 'Transaksi barang masuk berhasil diperbarui dan stok produk telah disesuaikan!');
+    }
 
     public function destroy(StockIn $stockIn)
     {
-       
+
         DB::transaction(function () use ($stockIn) {
             $product = Product::findOrFail($stockIn->product_id);
 
-           
+
             if (($product->stock - $stockIn->quantity) < 0) {
                 throw new \Exception('Transaksi tidak dapat dihapus karena akan menyebabkan stok produk menjadi minus!');
             }
