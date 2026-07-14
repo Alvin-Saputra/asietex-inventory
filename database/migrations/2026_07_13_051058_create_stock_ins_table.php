@@ -12,12 +12,12 @@ return new class extends Migration
             $table->foreignId('product_id')->constrained()->restrictOnDelete();
             $table->integer('quantity');
             $table->date('date');
-            $table->string('note');
+            $table->string('note')->nullable();
             $table->timestamps();
         });
     }
 
     public function down(): void{
-        Schema::dropIfExists('stock_in');
+        Schema::dropIfExists('stock_ins');
     }
 };

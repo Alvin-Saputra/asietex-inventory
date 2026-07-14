@@ -53,15 +53,7 @@
                         <span class="font-medium">Barang Keluar</span>
                     </a>
 
-                    <div class="pt-6 border-t border-slate-850 px-4">
-                        <form method="POST" action="{{ route('logout') }}" onsubmit="return confirm('Apakah Anda yakin ingin keluar dari sistem?')">
-                            @csrf
-                            <button type="submit" class="w-full flex items-center px-4 py-2.5 bg-rose-950/40 text-rose-400 hover:bg-rose-600 hover:text-white rounded-lg transition font-medium text-sm">
-                                <svg class="w-5 h-5 me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
-                                Keluar Sistem (Logout)
-                            </button>
-                        </form>
-                    </div>
+
                 </nav>
             </div>
             <div class="p-4 border-t border-slate-800 text-xs text-slate-500 text-center">
@@ -73,7 +65,17 @@
             <header class="bg-white shadow-sm border-b border-gray-200 h-16 flex items-center justify-between px-6">
                 <h1 class="text-lg font-semibold text-gray-700">@yield('header_title', 'Sistem Informasi Inventory')</h1>
                 <div class="flex items-center space-x-3">
-                    <span class="text-sm font-medium text-gray-600">Administrator (Testing Mode)</span>
+                    <span class="text-sm font-medium text-gray-600">{{ auth()->user()->name }}</span>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <x-dropdown-link :href="route('logout')"
+                            onclick="event.preventDefault();
+                 if (confirm('Apakah Anda yakin ingin keluar dari sistem?')) {
+                     this.closest('form').submit();
+                 }">
+                            {{ __('Log Out') }}
+                        </x-dropdown-link>
+                    </form>
                 </div>
             </header>
 
