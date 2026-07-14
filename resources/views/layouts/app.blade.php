@@ -81,15 +81,11 @@
 
             <main class="p-6 flex-1">
                 @if (session('success'))
-                    <div
-                        class="mb-4 p-4 bg-emerald-50 border-l-4 border-emerald-500 text-emerald-800 rounded-r-lg shadow-sm">
-                        {{ session('success') }}
-                    </div>
+                    <x-alert type="success" :message="session('success')" />
+
                 @endif
                 @if (session('error'))
-                    <div class="mb-4 p-4 bg-rose-50 border-l-4 border-rose-500 text-rose-800 rounded-r-lg shadow-sm">
-                        {{ session('error') }}
-                    </div>
+                   <x-alert type="error" :message="session('error')" />
                 @endif
 
                 @yield('content')
