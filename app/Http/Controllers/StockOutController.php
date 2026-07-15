@@ -77,7 +77,7 @@ class StockOutController extends Controller
         return view('stock-outs.edit', compact('stockOut', 'products'));
     }
 
-     public function update(Request $request, StockOut $stockOut)
+ public function update(Request $request, StockOut $stockOut)
     {
         $request->validate([
             'product_id' => 'required|exists:products,id',
@@ -86,53 +86,76 @@ class StockOutController extends Controller
             'note'       => 'nullable|string',
         ]);
 
-        // Menggunakan DB::transaction untuk menjaga konsistensi data
-        DB::transaction(function () use ($request, $stockOut) {
+        try {
           
-            $product = Product::findOrFail($request->product_id);
-
-          
-            $quantityDifference = $request->quantity - $stockOut->quantity;
-
-          
-            if (($product->stock + $quantityDifference) < 0) {
-                throw new \Exception('Perubahan digagalkan karena akan menyebabkan stok produk menjadi minus!');
-            }
-
-        
-            if ($quantityDifference > 0) {
-                $product->decrement('stock', abs($quantityDifference));
-            } elseif ($quantityDifference < 0) {
+            DB::transaction(function () use ($request, $stockOut) {
+                
                
-                $product->increment('stock', abs($quantityDifference));
-            }
+                if ($request->product_id == $stockOut->product_id) {
+                    $product = Product::findOrFail($request->product_id);
+                    $quantityDifference = $request->quantity - $stockOut->quantity;
 
-            $stockOut->update([
-                'product_id' => $request->product_id,
-                'quantity'   => $request->quantity,
-                'date'       => $request->date,
-                'note'       => $request->note,
-            ]);
-        });
+                    if ($quantityDifference > 0 && ($product->stock - $quantityDifference) < 0) {
+                        
+                        throw new \Exception('Perubahan digagalkan karena akan menyebabkan stok produk menjadi minus!');
+                    }
 
-        return redirect()->route('stock-outs.index')
-            ->with('success', 'Transaksi barang keluar berhasil diperbarui dan stok produk telah disesuaikan!');
+                    if ($quantityDifference > 0) {
+                        $product->decrement('stock', abs($quantityDifference));
+                    } elseif ($quantityDifference < 0) {
+                        $product->increment('stock', abs($quantityDifference));
+                    }
+                } 
+              
+                else {
+                    $oldProduct = Product::findOrFail($stockOut->product_id);
+                    $newProduct = Product::findOrFail($request->product_id);
+
+                    if ($newProduct->stock < $request->quantity) {
+                     
+                        throw new \Exception("Perubahan digagalkan! Stok {$newProduct->name} tidak mencukupi.");
+                    }
+
+                    $oldProduct->increment('stock', $stockOut->quantity);
+                    $newProduct->decrement('stock', $request->quantity);
+                }
+
+                $stockOut->update([
+                    'product_id' => $request->product_id,
+                    'quantity'   => $request->quantity,
+                    'date'       => $request->date,
+                    'note'       => $request->note,
+                ]);
+            });
+
+           
+            return redirect()->route('stock-outs.index')
+                ->with('success', 'Transaksi barang keluar berhasil diperbarui dan stok produk telah disesuaikan!');
+
+        } catch (\Exception $e) {
+         
+            return redirect()->route('stock-outs.index')
+                ->with('error', $e->getMessage());
+        }
     }
    
     public function destroy(StockOut $stockOut)
     {
-    
-        DB::transaction(function () use ($stockOut) {
-            $product = Product::findOrFail($stockOut->product_id);
+        try {
+            DB::transaction(function () use ($stockOut) {
+                $product = Product::findOrFail($stockOut->product_id);
 
-           
-            $product->increment('stock', $stockOut->quantity);
+                $product->increment('stock', $stockOut->quantity);
 
-           
-            $stockOut->delete();
-        });
+                $stockOut->delete();
+            });
 
-        return redirect()->route('stock-outs.index')
-            ->with('success', 'Transaksi barang keluar berhasil dihapus dan stok produk telah dikembalikan!');
+            return redirect()->route('stock-outs.index')
+                ->with('success', 'Transaksi barang keluar berhasil dihapus dan stok produk telah dikembalikan!');
+
+        } catch (\Exception $e) {
+            return redirect()->route('stock-outs.index')
+                ->with('error', 'Gagal menghapus transaksi: ' . $e->getMessage());
+        }
     }
 }
