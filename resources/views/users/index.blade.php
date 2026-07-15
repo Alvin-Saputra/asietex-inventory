@@ -20,6 +20,7 @@
                         <th scope="col" class="px-6 py-3 w-16 text-center">No</th>
                         <th scope="col" class="px-6 py-3">Username</th>
                         <th scope="col" class="px-6 py-3">Email</th>
+                        <th scope="col" class="px-6 py-3">Role</th>
                         <th scope="col" class="px-6 py-3 w-44 text-center">Aksi</th>
                     </tr>
                 </thead>
@@ -34,6 +35,9 @@
                             </td>
                             <td class="px-6 py-4 text-gray-600">
                                 {{ $user->email ?? '-' }}
+                            </td>
+                            <td class="px-6 py-4 text-gray-600">
+                                {{ $user->role ?? '-' }}
                             </td>
                             <td class="px-6 py-4 text-center space-x-2">
                                   <a href="{{ route('users.show', $user->id) }}" class="inline-flex items-center px-2.5 py-1.5 bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 rounded-md text-xs font-medium transition">
