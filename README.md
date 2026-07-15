@@ -1,11 +1,12 @@
 # 🚀 Installation Guide
 
 Ikuti langkah-langkah berikut untuk menjalankan project Laravel di lingkungan lokal.
-## 0 Clone this repository:
+## 0. Clone this repository:
 
 ```bash
 git clone [[https://github.com/your-username/booka-room-frontend.git](https://github.com/Alvin-Saputra/asietex-inventory)]
 cd asietex-inventory
+```
 ---
 
 ## 1. Install PHP Dependencies (Composer)
