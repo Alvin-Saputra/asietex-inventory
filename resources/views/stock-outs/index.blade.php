@@ -1,15 +1,20 @@
 @extends('layouts.app')
 
-@section('header_title', 'Transaksi Barang Masuk (Stock In)')
+@section('header_title', 'Transaksi Barang Keluar (Stock In)')
 
 @section('content')
 <div class="space-y-6">
     <div class="flex justify-between items-center">
-        <h2 class="text-xl font-bold text-gray-800">Riwayat Log Barang Masuk</h2>
-        <a href="{{ route('stock-outs.create') }}" class="inline-flex items-center px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium rounded-lg shadow-sm transition">
-            <svg class="w-5 h-5 me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-            Catat Barang Keluar
-        </a>
+        <h2 class="text-xl font-bold text-gray-800">Riwayat Log Barang Keluar</h2>
+        <x-button type="button" variant="success">
+                <a href="{{ route('stock-outs.create') }}"
+                    class="inline-flex items-center px-4 py-2  text-white text-sm font-medium rounded-lg shadow-sm transition">
+                    <svg class="w-5 h-5 me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                    Catat Barang Keluar
+                </a>
+            </x-button>
     </div>
 
     <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
@@ -20,7 +25,7 @@
                         <th scope="col" class="px-6 py-3 w-16 text-center">No</th>
                         <th scope="col" class="px-6 py-3">Tanggal</th>
                         <th scope="col" class="px-6 py-3">Nama Produk / Barang</th>
-                        <th scope="col" class="px-6 py-3 text-center">Jumlah Masuk</th>
+                        <th scope="col" class="px-6 py-3 text-center">Jumlah Keluar</th>
                         <th scope="col" class="px-6 py-3">Catatan</th>
                         <th scope="col" class="px-6 py-3 w-32 text-center">Aksi</th>
                     </tr>
@@ -43,7 +48,7 @@
                             <td class="px-6 py-4 text-gray-600 max-w-xs truncate">
                                 {{ $log->note ?? '-' }}
                             </td>
-                            <td class="px-6 py-4 text-center">
+                            <td class="px-6 py-4 flex items-center justify-center space-x-2">
                                  <a href="{{ route('stock-outs.show', $log->id) }}"
                                         class="inline-flex items-center px-2.5 py-1.5 bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 rounded-md text-xs font-medium transition">
                                         Detail
@@ -64,7 +69,7 @@
                     @empty
                         <tr>
                             <td colspan="6" class="px-6 py-10 text-center text-gray-400">
-                                Belum ada riwayat transaksi barang masuk.
+                                Belum ada riwayat transaksi barang Keluar.
                             </td>
                         </tr>
                     @endforelse

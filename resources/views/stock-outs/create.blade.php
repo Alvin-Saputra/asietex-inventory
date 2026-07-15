@@ -85,12 +85,14 @@
             </div>
 
             <div class="flex items-center justify-end space-x-3 pt-2 border-t border-gray-100">
-                <a href="{{ route('stock-outs.index') }}" class="px-4 py-2 bg-gray-50 border border-gray-200 text-gray-700 hover:bg-gray-100 text-sm font-medium rounded-lg transition">
+                <x-button type="button" variant="secondary">
+                <a href="{{ route('stock-outs.index') }}" class="text-gray-700 text-sm font-medium rounded-lg transition">
                     Batal
                 </a>
-                <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium rounded-lg shadow-sm transition">
+                </x-button>
+                <x-button type="submit" variant="success" class="px-4 py-2 text-white text-sm font-medium rounded-lg shadow-sm transition">
                     Simpan Transaksi
-                </button>
+                </x-button>
             </div>
         </form>
     </div>

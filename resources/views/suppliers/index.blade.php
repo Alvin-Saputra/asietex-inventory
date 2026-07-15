@@ -6,10 +6,12 @@
 <div class="space-y-6">
     <div class="flex justify-between items-center">
         <h2 class="text-xl font-bold text-gray-800">Daftar Kategori</h2>
-        <a href="{{ route('suppliers.create') }}" class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg shadow-sm transition">
+        <x-button type="button" variant="primary">
+        <a href="{{ route('suppliers.create') }}" class="inline-flex items-center px-4 py-2  text-white text-sm font-medium rounded-lg shadow-sm transition">
             <svg class="w-5 h-5 me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
             Tambah Supplier
         </a>
+    </x-button>
     </div>
 
     <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
@@ -39,8 +41,8 @@
                             <td class="px-6 py-4 text-gray-600">
                                 {{ $supplier->address ?? '-' }}
                             </td>
-                            <td class="px-6 py-4 text-center space-x-2">
-                                   <a href="{{ route('suppliers.show', $supplier->id) }}" class="inline-flex items-center px-2.5 py-1.5 bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 rounded-md text-xs font-medium transition">
+                            <td class="px-6 py-4 flex items-center justify-center space-x-2">
+                                   <a href="{{ route('suppliers.show', $supplier->id) }}" class="inline-flex items-center px-2.5 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 rounded-md text-xs font-medium transition">
                                     Detail
                                 </a>
                                 <a href="{{ route('suppliers.edit', $supplier->id) }}" class="inline-flex items-center px-2.5 py-1.5 bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 rounded-md text-xs font-medium transition">
