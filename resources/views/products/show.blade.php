@@ -64,15 +64,18 @@
         </div>
 
         <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex justify-end space-x-3">
-            <a href="{{ route('products.edit', $product->id) }}" class="inline-flex items-center px-4 py-2 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 text-sm font-medium rounded-lg shadow-sm transition">
+             <x-button type="button" variant="warning">
+            <a href="{{ route('products.edit', $product->id) }}" class="inline-flex items-center text-amber-700 text-sm font-medium rounded-lg transition">
                 Ubah Spesifikasi
             </a>
+             </x-button>
             <form action="{{ route('products.destroy', $product->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus produk ini?')">
                 @csrf
                 @method('DELETE')
-                <button type="submit" class="inline-flex items-center px-4 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-sm font-medium rounded-lg shadow-sm transition">
+                <x-button type="submit" variant="danger"
+                class="inline-flex items-center px-4 py-2  text-rose-700 border border-rose-200 text-sm font-medium rounded-lg shadow-sm transition">
                     Hapus Barang
-                </button>
+                </x-button>
             </form>
         </div>
     </div>
