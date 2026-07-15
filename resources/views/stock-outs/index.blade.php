@@ -50,7 +50,7 @@
                             </td>
                             <td class="px-6 py-4 flex items-center justify-center space-x-2">
                                  <a href="{{ route('stock-outs.show', $log->id) }}"
-                                        class="inline-flex items-center px-2.5 py-1.5 bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 rounded-md text-xs font-medium transition">
+                                        class="inline-flex items-center px-2.5 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 rounded-md text-xs font-medium transition">
                                         Detail
                                     </a>
                                  <a href="{{ route('stock-outs.edit', $log->id) }}"

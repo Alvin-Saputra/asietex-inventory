@@ -75,8 +75,11 @@
         <div class="flex-1 flex flex-col min-w-0 overflow-x-hidden">
             <header class="bg-white shadow-sm border-b border-gray-200 h-16 flex items-center justify-between px-6">
                 <h1 class="text-lg font-semibold text-gray-700">@yield('header_title', 'Sistem Informasi Inventory')</h1>
-                <div class="flex items-center space-x-3">
+                <div class="flex items-center space-x-3 gap-2">
+                    <div class="flex flex-col items-center justify-items-center">
                     <span class="text-sm font-medium text-gray-600">{{ auth()->user()->name }}</span>
+                    <span class="text-xs font-medium text-gray-400">{{ auth()->user()->role }}</span>
+                    </div>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <x-dropdown-link :href="route('logout')"

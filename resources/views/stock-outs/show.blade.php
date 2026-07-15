@@ -54,7 +54,7 @@
                 @csrf
                 @method('DELETE')
                 <x-button type="submit" variant="danger" class="inline-flex items-center px-4 py-2  text-rose-700 border border-rose-200 text-sm font-medium rounded-lg shadow-sm transition">
-                    Hapus Barang
+                    Hapus Data Barang Keluar
                 </x-button>
             </form>
         </div>
