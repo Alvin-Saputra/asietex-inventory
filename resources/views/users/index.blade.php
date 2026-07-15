@@ -17,34 +17,37 @@
             </x-button>
         </div>
 
-        <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-            <div class="overflow-x-auto">
-                <table class="w-full text-sm text-left text-gray-500">
-                    <thead class="text-xs text-gray-700 uppercase bg-gray-50 border-b border-gray-200">
-                        <tr>
-                            <th scope="col" class="px-6 py-3 w-16 text-center">No</th>
-                            <th scope="col" class="px-6 py-3">Username</th>
-                            <th scope="col" class="px-6 py-3">Email</th>
-                            <th scope="col" class="px-6 py-3 w-44 text-center">Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-gray-200">
-                        @forelse ($users as $index => $user)
-                            <tr class="bg-white hover:bg-gray-50 transition">
-                                <td class="px-6 py-4 text-center font-medium text-gray-900">
-                                    {{ $users->firstItem() + $index }}
-                                </td>
-                                <td class="px-6 py-4 font-semibold text-gray-900">
-                                    {{ $user->name }}
-                                </td>
-                                <td class="px-6 py-4 text-gray-600">
-                                    {{ $user->email ?? '-' }}
-                                </td>
-                                <td class="px-6 py-4 flex items-center justify-center space-x-2">
-                                    <a href="{{ route('users.show', $user->id) }}"
-                                        class="inline-flex items-center px-2.5 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 rounded-md text-xs font-medium transition">
-                                        Detail
-                                    </a>
+    <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left text-gray-500">
+                <thead class="text-xs text-gray-700 uppercase bg-gray-50 border-b border-gray-200">
+                    <tr>
+                        <th scope="col" class="px-6 py-3 w-16 text-center">No</th>
+                        <th scope="col" class="px-6 py-3">Username</th>
+                        <th scope="col" class="px-6 py-3">Email</th>
+                        <th scope="col" class="px-6 py-3">Role</th>
+                        <th scope="col" class="px-6 py-3 w-44 text-center">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    @forelse ($users as $index => $user)
+                        <tr class="bg-white hover:bg-gray-50 transition">
+                            <td class="px-6 py-4 text-center font-medium text-gray-900">
+                                {{ $users->firstItem() + $index }}
+                            </td>
+                            <td class="px-6 py-4 font-semibold text-gray-900">
+                                {{ $user->name }}
+                            </td>
+                            <td class="px-6 py-4 text-gray-600">
+                                {{ $user->email ?? '-' }}
+                            </td>
+                            <td class="px-6 py-4 text-gray-600">
+                                {{ $user->role ?? '-' }}
+                            </td>
+                            <td class="px-6 py-4 text-center space-x-2">
+                                  <a href="{{ route('users.show', $user->id) }}" class="inline-flex items-center px-2.5 py-1.5 bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 rounded-md text-xs font-medium transition">
+                                    Detail
+                                </a>
 
                                     <a href="{{ route('users.edit', $user->id) }}"
                                         class="inline-flex items-center px-2.5 py-1.5 bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 rounded-md text-xs font-medium transition">

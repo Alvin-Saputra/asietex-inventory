@@ -28,13 +28,14 @@ class UserController extends Controller
         $request->validate([
             'name'     => 'required|string|max:255',
             'email'    => 'required|string|email|max:255|unique:users',
+            'role'     => 'required|string', // Validasi input role
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
         User::create([
             'name'     => $request->name,
             'email'    => $request->email,
-            
+            'role'     => $request->role,
             'password' => Hash::make($request->password),
         ]);
 
@@ -60,6 +61,7 @@ class UserController extends Controller
         $request->validate([
             'name'     => 'required|string|max:255',
             'email'    => 'required|string|email|max:255|unique:users,email,' . $user->id,
+            'role'     => 'required|string',
             'password' => ['nullable', 'confirmed', Rules\Password::defaults()],
         ]);
 
@@ -67,6 +69,7 @@ class UserController extends Controller
         $data = [
             'name'  => $request->name,
             'email' => $request->email,
+            'role'  => $request->role,
         ];
 
        

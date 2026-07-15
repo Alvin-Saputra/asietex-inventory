@@ -17,6 +17,7 @@ class UserSeeder extends Seeder
         User::factory()->create([
             'name' => 'Admin Inventory',
             'email' => 'admin@example.com',
+            'role' => 'admin',
             'password' => Hash::make('password123'),
         ]);
     }

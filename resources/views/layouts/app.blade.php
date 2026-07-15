@@ -21,26 +21,37 @@
                         class="flex items-center px-4 py-2.5 rounded-lg transition {{ request()->routeIs('dashboard') ? 'bg-blue-600 text-white' : 'text-slate-400 hover:bg-slate-800 hover:text-white' }}">
                         <span class="font-medium">Dashboard</span>
                     </a>
-
+                    
+                      @if(Auth::check() && Auth::user()->role === 'admin')
                     <div class="pt-4 pb-2 text-xs font-semibold text-slate-500 uppercase tracking-wider px-4">Master
                         Data</div>
+                  
                     <a href="{{ route('categories.index') }}"
                         class="flex items-center px-4 py-2.5 rounded-lg transition {{ request()->routeIs('categories.*') ? 'bg-blue-600 text-white' : 'text-slate-400 hover:bg-slate-800 hover:text-white' }}">
                         <span class="font-medium">Kategori Barang</span>
                     </a>
+                    @endif
+
+                     @if(Auth::check() && Auth::user()->role === 'admin')
                     <a href="{{ route('suppliers.index') }}"
                         class="flex items-center px-4 py-2.5 rounded-lg transition {{ request()->routeIs('suppliers.*') ? 'bg-blue-600 text-white' : 'text-slate-400 hover:bg-slate-800 hover:text-white' }}">
                         <span class="font-medium">Supplier</span>
                     </a>
+                    @endif
+
+                     @if(Auth::check() && Auth::user()->role === 'admin')
                     <a href="{{ route('products.index') }}"
                         class="flex items-center px-4 py-2.5 rounded-lg transition {{ request()->routeIs('products.*') ? 'bg-blue-600 text-white' : 'text-slate-400 hover:bg-slate-800 hover:text-white' }}">
                         <span class="font-medium">Produk / Barang</span>
                     </a>
+                     @endif
 
+                     @if(Auth::check() && Auth::user()->role === 'admin')
                     <a href="{{ route('users.index') }}"
                         class="flex items-center px-4 py-2.5 rounded-lg transition {{ request()->routeIs('users.*') ? 'bg-blue-600 text-white' : 'text-slate-400 hover:bg-slate-800 hover:text-white' }}">
                         <span class="font-medium">Master User</span>
                     </a>
+                     @endif
 
                     <div class="pt-4 pb-2 text-xs font-semibold text-slate-500 uppercase tracking-wider px-4">Transaksi
                     </div>
